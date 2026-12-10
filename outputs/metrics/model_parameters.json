@@ -1,0 +1,81 @@
+{
+  "created_at": "2026-12-10T21:08:33",
+  "input_file": "data/processed/dataset_final.csv",
+  "n_rows": 514,
+  "features": [
+    "pendidikan_anak_usia_dini_negeri",
+    "pendidikan_anak_usia_dini_swasta",
+    "pendidikan_dasar_negeri",
+    "pendidikan_dasar_swasta",
+    "pendidikan_menengah_negeri",
+    "pendidikan_menengah_swasta",
+    "pendidikan_kemasyarakatan_negeri",
+    "pendidikan_kemasyarakatan_swasta"
+  ],
+  "scaler": "standard",
+  "random_state": 42,
+  "k_tested": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "k_min_final": 3,
+  "k_selection_rule": "silhouette tertinggi (K-Means), K >= K_MIN_FINAL",
+  "hierarchical_linkage": "ward",
+  "scenarios": {
+    "absolut": {
+      "transformation": "log1p lalu scaler",
+      "k_selected": 3,
+      "kmeans": {
+        "n_init": 10,
+        "silhouette": 0.24122893176532761,
+        "davies_bouldin": 1.3625640020492125,
+        "cluster_sizes": {
+          "0": 237,
+          "1": 143,
+          "2": 134
+        }
+      },
+      "hierarchical": {
+        "silhouette": 0.16674372410076638,
+        "davies_bouldin": 1.4857975146261637,
+        "cluster_sizes": {
+          "0": 240,
+          "1": 142,
+          "2": 132
+        }
+      },
+      "agreement_ari_kmeans_vs_hierarchical": 0.503408868487298
+    },
+    "proporsi": {
+      "transformation": "proporsi per wilayah lalu scaler",
+      "k_selected": 3,
+      "kmeans": {
+        "n_init": 10,
+        "silhouette": 0.29230089386101343,
+        "davies_bouldin": 1.1544349420570261,
+        "cluster_sizes": {
+          "0": 8,
+          "1": 270,
+          "2": 236
+        }
+      },
+      "hierarchical": {
+        "silhouette": 0.28091338435515456,
+        "davies_bouldin": 1.160085924657188,
+        "cluster_sizes": {
+          "0": 217,
+          "1": 8,
+          "2": 289
+        }
+      },
+      "agreement_ari_kmeans_vs_hierarchical": 0.8028588396853161
+    }
+  }
+} 
